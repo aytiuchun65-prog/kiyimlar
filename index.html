@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA LUXE — Zamonaviy Kiyim va Poyabzal E-Commerce Platformasi</title>
+  <meta name="description" content="AURA LUXE — Quiet Luxury uslubidagi zamonaviy ustki kiyimlar, shimlar, oyoq kiyimlar va aksessuarlar platformasi. 1050+ noyob mahsulot va ovozli AURA AI stilist." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <span data-i18n="announcement">Yangi kolleksiya! <strong>AURA20</strong> promo-kodi bilan 20% chegirmaga ega bo'ling</span>
+      <button type="button" class="copy-promo-btn" id="copyPromoTop" title="AURA20">
+        <span data-i18n="copyCode">Nusxalash</span>: AURA20
+      </button>
+    </div>
+  </div>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Menyu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <a href="#home" class="brand-logo" data-nav="home">
+          <span class="brand-mark">✦</span>
+          <span class="brand-text">AURA <span class="brand-sub">LUXE</span></span>
+        </a>
+      </div>
+
+      <nav class="main-nav" id="mainNav" aria-label="Asosiy navigatsiya">
+        <button type="button" class="nav-link active" data-nav="home" data-i18n="navHome">Bosh sahifa</button>
+        <button type="button" class="nav-link" data-nav="catalog" data-i18n="navCatalog">Katalog</button>
+        <button type="button" class="nav-link" data-nav="outfit" data-i18n="navOutfit">Obraz yig'ish</button>
+        <button type="button" class="nav-link" data-nav="wishlist">
+          <span data-i18n="navWishlist">Sevimlilar</span>
+          <span class="nav-pill" id="navWishlistCount">0</span>
+        </button>
+        <button type="button" class="nav-link" data-nav="orders">
+          <span data-i18n="navOrders">Buyurtmalar</span>
+          <span class="nav-pill" id="navOrdersCount">0</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Language Switcher -->
+        <div class="lang-switcher" role="group" aria-label="Tilni tanlash">
+          <button type="button" class="lang-btn active" data-lang="uz">UZ</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Mavzuni almashtirish" title="Light / Dark Mode">
+          <svg class="icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Quick Search Button -->
+        <button type="button" class="icon-btn" id="quickSearchTrigger" aria-label="Qidiruv">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <!-- Cart Drawer Trigger -->
+        <button type="button" class="cart-trigger" id="cartTrigger" aria-label="Savatcha">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-head">
+      <span class="brand-logo"><span class="brand-mark">✦</span> AURA LUXE</span>
+      <button type="button" class="icon-btn" id="closeMobileMenu" aria-label="Yopish">✕</button>
+    </div>
+    <div class="mobile-drawer-links">
+      <button type="button" class="mobile-nav-link active" data-nav="home" data-i18n="navHome">Bosh sahifa</button>
+      <button type="button" class="mobile-nav-link" data-nav="catalog" data-i18n="navCatalog">Katalog</button>
+      <button type="button" class="mobile-nav-link" data-nav="outfit" data-i18n="navOutfit">Obraz yig'ish</button>
+      <button type="button" class="mobile-nav-link" data-nav="wishlist" data-i18n="navWishlist">Sevimlilar</button>
+      <button type="button" class="mobile-nav-link" data-nav="orders" data-i18n="navOrders">Buyurtmalar</button>
+    </div>
+    <div class="mobile-drawer-footer">
+      <div class="lang-switcher mobile-langs">
+        <button type="button" class="lang-btn active" data-lang="uz">UZ</button>
+        <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Single Page Application Container -->
+  <main id="appMain">
+    <!-- VIEW: HOME (Includes Hero, Categories, Featured, plus quick jump to Catalog & Outfit Builder) -->
+    <section class="spa-view active" id="view-home">
+      <!-- Editorial Hero -->
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="hero-eyebrow">
+              <span class="pulse-dot"></span>
+              <span data-i18n="heroBadge">2026 KUZ / QISH QUIET LUXURY KOLLEKSIYASI</span>
+            </div>
+            <h1 class="hero-title" data-i18n="heroTitle">Sokin hashamat va benuqson uslub uyg'unligi</h1>
+            <p class="hero-subtitle" data-i18n="heroSubtitle">
+              1050 dan ortiq sara ustki kiyimlar, shimlar, premium poyabzallar va aksessuarlar. Ovozli va aqlli AURA AI stilisti bilan o'z mukammal obrazingizni yarating.
+            </p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-primary" data-nav="catalog" data-i18n="heroExploreBtn">Katalogni ko'rish</button>
+              <button type="button" class="btn btn-glass" id="heroOpenAiBtn">
+                <span class="ai-sparkle">✦</span>
+                <span data-i18n="heroAiBtn">AURA AI Stilist bilan gaplashish</span>
+              </button>
+              <button type="button" class="btn btn-outline" data-nav="outfit" data-i18n="heroOutfitBtn">Obraz yig'ish</button>
+            </div>
+            <div class="hero-metrics">
+              <div class="metric-item">
+                <strong>1,050+</strong>
+                <span data-i18n="metricProducts">Noyob mahsulot</span>
+              </div>
+              <div class="metric-divider"></div>
+              <div class="metric-item">
+                <strong>24/7</strong>
+                <span data-i18n="metricAi">Ovozli AI Stilist</span>
+              </div>
+              <div class="metric-divider"></div>
+              <div class="metric-item">
+                <strong>100%</strong>
+                <span data-i18n="metricQuality">Premium materiallar</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-card-main glass-panel">
+              <img
+                src="https://images.unsplash.com/photo-1792244210487-e7f7a044493c?auto=format&fit=crop&w=900&q=85"
+                alt="Milano Cashmere Trench"
+                class="hero-img"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85';"
+              />
+              <div class="hero-floating-tag glass-card">
+                <span class="tag-label" data-i18n="heroFloatingLabel">Hafta tanlovi</span>
+                <strong>Milano Cashmere Trench</strong>
+                <span class="tag-price">2,450,000 so'm</span>
+              </div>
+            </div>
+            <div class="hero-card-secondary glass-panel">
+              <img
+                src="https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=700&q=85"
+                alt="Leather Chelsea Boots"
+                class="hero-img-sm"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85';"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Curated 4 Main Categories -->
+      <section class="categories-section container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="catKicker">SARALANGAN BO'LIMLAR</span>
+            <h2 class="section-title" data-i18n="catTitle">Asosiy Yo'nalishlar</h2>
+          </div>
+          <button type="button" class="link-arrow" data-nav="catalog" data-i18n="viewAllCatalog">Barchasini ko'rish →</button>
+        </div>
+        <div class="categories-grid">
+          <article class="category-card" data-jump-category="outerwear">
+            <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80" alt="Ustki kiyimlar" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80';" />
+            <div class="category-overlay">
+              <span class="cat-count">320+ <span data-i18n="itemsWord">model</span></span>
+              <h3 data-i18n="catOuterwear">Ustki kiyimlar</h3>
+              <p data-i18n="catOuterwearDesc">Kurtkalar, paltolar, kostyumlar, sviterlar</p>
+            </div>
+          </article>
+          <article class="category-card" data-jump-category="pants">
+            <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=800&q=80" alt="Shimlar" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80';" />
+            <div class="category-overlay">
+              <span class="cat-count">260+ <span data-i18n="itemsWord">model</span></span>
+              <h3 data-i18n="catPants">Shimlar</h3>
+              <p data-i18n="catPantsDesc">Jinsi, klassik, kargo, sport va shortilar</p>
+            </div>
+          </article>
+          <article class="category-card" data-jump-category="footwear">
+            <img src="https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=80" alt="Oyoq kiyimlar" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80';" />
+            <div class="category-overlay">
+              <span class="cat-count">260+ <span data-i18n="itemsWord">model</span></span>
+              <h3 data-i18n="catFootwear">Oyoq kiyimlar</h3>
+              <p data-i18n="catFootwearDesc">Krossovkalar, tuflilar, botinkalar, loferlar</p>
+            </div>
+          </article>
+          <article class="category-card" data-jump-category="accessories">
+            <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=80" alt="Aksessuarlar" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80';" />
+            <div class="category-overlay">
+              <span class="cat-count">210+ <span data-i18n="itemsWord">model</span></span>
+              <h3 data-i18n="catAccessories">Aksessuarlar</h3>
+              <p data-i18n="catAccessoriesDesc">Sumkalar, kamarlar, soatlar, ko'zoynaklar</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Trending Luxury Spotlight (8 items preview on Home) -->
+      <section class="featured-section container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="trendingKicker">ENG KO'P TANLANGANLAR</span>
+            <h2 class="section-title" data-i18n="trendingTitle">Haftaning Sara Modellari</h2>
+          </div>
+          <button type="button" class="link-arrow" data-nav="catalog" data-i18n="openFullCatalog">To'liq katalog (1050+) →</button>
+        </div>
+        <div class="products-grid" id="homeFeaturedGrid"></div>
+      </section>
+
+      <!-- Interactive Promo & AI Banner -->
+      <section class="promo-spotlight container">
+        <div class="promo-banner glass-panel">
+          <div class="promo-text">
+            <span class="section-kicker" data-i18n="aiBannerKicker">SHAXSIY OVOZLI STILIST</span>
+            <h2 data-i18n="aiBannerTitle">Qaysi tadbirga nima kiyishni bilmayapsizmi?</h2>
+            <p data-i18n="aiBannerDesc">
+              AURA AI ga ovozingiz yoki matn orqali murojaat qiling: byudjet, ob-havo va tadbirni ayting — u 1050+ mahsulot ichidan eng mos kiyim va poyabzallarni darhol topib beradi.
+            </p>
+            <div class="promo-actions">
+              <button type="button" class="btn btn-primary" id="bannerAiTrigger" data-i18n="aiBannerBtn">AI Stilistni ochish</button>
+              <button type="button" class="btn btn-outline" data-nav="outfit" data-i18n="bannerOutfitBtn">Obraz yig'ishga o'tish</button>
+            </div>
+          </div>
+          <div class="promo-code-box glass-card">
+            <span class="promo-label" data-i18n="promoCardLabel">MAXSUS CHEGIRMA KODI</span>
+            <div class="promo-code-value">AURA20</div>
+            <p data-i18n="promoCardDesc">Savatchada barcha xaridlarga 20% chegirma</p>
+            <button type="button" class="btn btn-glass btn-sm" id="copyPromoBanner" data-i18n="copyCodeBtn">Kodni nusxalash</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- VIEW: CATALOG (1050+ Products + Smart Filters + Pagination) -->
+    <section class="spa-view" id="view-catalog">
+      <div class="container catalog-page">
+        <div class="section-header catalog-header">
+          <div>
+            <span class="section-kicker" data-i18n="catalogKicker">TO'LIQ KOLLEKSIYA</span>
+            <h1 class="section-title" data-i18n="catalogTitle">Eksklyuziv Katalog</h1>
+          </div>
+          <div class="catalog-stats-pill glass-card" id="catalogResultsInfo">
+            1050 ta mahsulot
+          </div>
+        </div>
+
+        <!-- Search & Category Tabs -->
+        <div class="catalog-toolbar glass-panel">
+          <div class="search-box-wrap">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="catalogSearchInput" class="search-input" placeholder="Nom, brend, mato yoki uslub bo'yicha qidiring (masalan: Palto, Krossovka, Kashmer)..." />
+            <button type="button" class="clear-search-btn" id="clearSearchBtn" hidden aria-label="Tozalash">✕</button>
+          </div>
+
+          <div class="category-tabs" id="categoryTabs">
+            <button type="button" class="cat-tab active" data-cat="all" data-i18n="catAll">Barchasi</button>
+            <button type="button" class="cat-tab" data-cat="outerwear" data-i18n="catOuterwear">Ustki kiyimlar</button>
+            <button type="button" class="cat-tab" data-cat="pants" data-i18n="catPants">Shimlar</button>
+            <button type="button" class="cat-tab" data-cat="footwear" data-i18n="catFootwear">Oyoq kiyimlar</button>
+            <button type="button" class="cat-tab" data-cat="accessories" data-i18n="catAccessories">Aksessuarlar</button>
+          </div>
+
+          <!-- Dynamic Subcategory Pills -->
+          <div class="subcategory-pills" id="subcategoryPills"></div>
+
+          <!-- Advanced Filters Row -->
+          <div class="filters-grid">
+            <div class="filter-group">
+              <label for="priceMaxRange" class="filter-label">
+                <span data-i18n="filterMaxPrice">Maksimal narx:</span>
+                <strong id="priceMaxDisplay">5,000,000 so'm</strong>
+              </label>
+              <input type="range" id="priceMaxRange" min="200000" max="5000000" step="50000" value="5000000" class="range-slider" />
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label" data-i18n="filterSize">O'lcham:</span>
+              <div class="size-filter-pills" id="sizeFilterPills">
+                <button type="button" class="mini-pill active" data-size="all" data-i18n="allShort">Barchasi</button>
+                <button type="button" class="mini-pill" data-size="S">S</button>
+                <button type="button" class="mini-pill" data-size="M">M</button>
+                <button type="button" class="mini-pill" data-size="L">L</button>
+                <button type="button" class="mini-pill" data-size="XL">XL</button>
+                <button type="button" class="mini-pill" data-size="XXL">XXL</button>
+                <button type="button" class="mini-pill" data-size="39">39</button>
+                <button type="button" class="mini-pill" data-size="40">40</button>
+                <button type="button" class="mini-pill" data-size="41">41</button>
+                <button type="button" class="mini-pill" data-size="42">42</button>
+                <button type="button" class="mini-pill" data-size="43">43</button>
+                <button type="button" class="mini-pill" data-size="44">44</button>
+                <button type="button" class="mini-pill" data-size="45">45</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label" data-i18n="filterColor">Rang:</span>
+              <div class="color-filter-swatches" id="colorFilterSwatches"></div>
+            </div>
+
+            <div class="filter-group filter-sort-wrap">
+              <label for="catalogSortSelect" class="filter-label" data-i18n="filterSort">Saralash:</label>
+              <div class="sort-reset-row">
+                <select id="catalogSortSelect" class="select-input">
+                  <option value="popular" data-i18n="sortPopular">Ommabop</option>
+                  <option value="price-asc" data-i18n="sortPriceAsc">Eng arzon</option>
+                  <option value="price-desc" data-i18n="sortPriceDesc">Eng qimmat</option>
+                  <option value="newest" data-i18n="sortNewest">Yangilar</option>
+                  <option value="rating" data-i18n="sortRating">Yuqori reyting</option>
+                </select>
+                <button type="button" class="btn btn-outline btn-sm" id="resetFiltersBtn" data-i18n="resetFilters">Tozalash</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Catalog Product Grid -->
+        <div class="products-grid" id="catalogGrid"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state glass-panel" id="catalogEmptyState" hidden>
+          <div class="empty-icon">✦</div>
+          <h3 data-i18n="noResultsTitle">Mos mahsulot topilmadi</h3>
+          <p data-i18n="noResultsDesc">Qidiruv so'zini yoki filtrlarni o'zgartirib ko'ring, yoki AURA AI stilistdan yordam so'rang.</p>
+          <button type="button" class="btn btn-primary" id="emptyResetBtn" data-i18n="resetFilters">Filtrlarni tiklash</button>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-bar" id="catalogPagination"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: OUTFIT BUILDER ("O'z obrazingni yig'") -->
+    <section class="spa-view" id="view-outfit">
+      <div class="container outfit-page">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="outfitKicker">INTERAKTIV STUDIO</span>
+            <h1 class="section-title" data-i18n="outfitTitle">O'z obrazingni yig'</h1>
+            <p class="section-desc" data-i18n="outfitSubtitle">Ustki kiyim, shim, oyoq kiyim va aksessuarni tanlang — tizim ularning uslub va rang mosligini baholab, komplekt sifatida 10% chegirma bilan savatchaga qo'shadi.</p>
+          </div>
+          <button type="button" class="btn btn-glass" id="randomizeOutfitBtn">
+            <span>🎲</span>
+            <span data-i18n="outfitRandomize">Aqlli tasodifiy obraz</span>
+          </button>
+        </div>
+
+        <div class="outfit-workspace">
+          <!-- 4 Interactive Outfit Slots -->
+          <div class="outfit-slots-grid">
+            <div class="outfit-slot glass-panel" data-slot="outerwear">
+              <div class="slot-header">
+                <span class="slot-step">01</span>
+                <h3 data-i18n="catOuterwear">Ustki kiyim</h3>
+                <button type="button" class="btn btn-outline btn-xs open-slot-picker" data-slot="outerwear" data-i18n="chooseItem">Tanlash</button>
+              </div>
+              <div class="slot-body" id="outfitSlot-outerwear"></div>
+            </div>
+
+            <div class="outfit-slot glass-panel" data-slot="pants">
+              <div class="slot-header">
+                <span class="slot-step">02</span>
+                <h3 data-i18n="catPants">Shim</h3>
+                <button type="button" class="btn btn-outline btn-xs open-slot-picker" data-slot="pants" data-i18n="chooseItem">Tanlash</button>
+              </div>
+              <div class="slot-body" id="outfitSlot-pants"></div>
+            </div>
+
+            <div class="outfit-slot glass-panel" data-slot="footwear">
+              <div class="slot-header">
+                <span class="slot-step">03</span>
+                <h3 data-i18n="catFootwear">Oyoq kiyim</h3>
+                <button type="button" class="btn btn-outline btn-xs open-slot-picker" data-slot="footwear" data-i18n="chooseItem">Tanlash</button>
+              </div>
+              <div class="slot-body" id="outfitSlot-footwear"></div>
+            </div>
+
+            <div class="outfit-slot glass-panel" data-slot="accessories">
+              <div class="slot-header">
+                <span class="slot-step">04</span>
+                <h3 data-i18n="catAccessories">Aksessuar (ixtiyoriy)</h3>
+                <button type="button" class="btn btn-outline btn-xs open-slot-picker" data-slot="accessories" data-i18n="chooseItem">Tanlash</button>
+              </div>
+              <div class="slot-body" id="outfitSlot-accessories"></div>
+            </div>
+          </div>
+
+          <!-- Compatibility & Bundle Summary Panel -->
+          <aside class="outfit-summary glass-panel">
+            <span class="section-kicker" data-i18n="outfitAnalysis">USLUB TAHLILI</span>
+            <h2 data-i18n="outfitHarmonyTitle">Obraz mosligi</h2>
+
+            <div class="harmony-score-ring">
+              <div class="score-circle" id="outfitScoreCircle">
+                <span id="outfitScoreValue">94%</span>
+              </div>
+              <div>
+                <strong id="outfitVerdictTitle">Mukammal Quiet Luxury uyg'unligi</strong>
+                <p id="outfitVerdictDesc">Ranglar va uslub bir-birini ideal to'ldiradi.</p>
+              </div>
+            </div>
+
+            <div class="harmony-bars">
+              <div class="harmony-bar-item">
+                <div class="hb-label"><span data-i18n="colorHarmony">Ranglar uyg'unligi</span><strong id="hbColorVal">95%</strong></div>
+                <div class="hb-track"><div class="hb-fill" id="hbColorFill" style="width:95%"></div></div>
+              </div>
+              <div class="harmony-bar-item">
+                <div class="hb-label"><span data-i18n="styleHarmony">Uslub mosligi</span><strong id="hbStyleVal">92%</strong></div>
+                <div class="hb-track"><div class="hb-fill" id="hbStyleFill" style="width:92%"></div></div>
+              </div>
+              <div class="harmony-bar-item">
+                <div class="hb-label"><span data-i18n="seasonHarmony">Mavsum va ob-havo</span><strong id="hbSeasonVal">94%</strong></div>
+                <div class="hb-track"><div class="hb-fill" id="hbSeasonFill" style="width:94%"></div></div>
+              </div>
+            </div>
+
+            <div class="outfit-pricing">
+              <div class="price-row">
+                <span data-i18n="outfitBasePrice">Asl narx:</span>
+                <span id="outfitOriginalPrice" class="strike-price">0 so'm</span>
+              </div>
+              <div class="price-row discount-row">
+                <span data-i18n="outfitBundleDiscount">Komplekt chegirmasi (10%):</span>
+                <span id="outfitDiscountAmount">-0 so'm</span>
+              </div>
+              <div class="price-row total-row">
+                <span data-i18n="outfitTotalPrice">Jami komplekt:</span>
+                <strong id="outfitFinalPrice">0 so'm</strong>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full" id="addOutfitToCartBtn" data-i18n="addOutfitToCart">
+              Komplektni savatchaga qo'shish
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: WISHLIST -->
+    <section class="spa-view" id="view-wishlist">
+      <div class="container wishlist-page">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="wishlistKicker">SHAXSIY TANLOV</span>
+            <h1 class="section-title" data-i18n="wishlistTitle">Sevimli Mahsulotlar</h1>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="clearWishlistBtn" data-i18n="clearAll">Barchasini tozalash</button>
+        </div>
+        <div class="products-grid" id="wishlistGrid"></div>
+        <div class="empty-state glass-panel" id="wishlistEmptyState" hidden>
+          <div class="empty-icon">♡</div>
+          <h3 data-i18n="wishlistEmptyTitle">Sevimlilar ro'yxati bo'sh</h3>
+          <p data-i18n="wishlistEmptyDesc">Katalogdan o'zingizga yoqqan kiyim va poyabzallarni yurakcha belgisi orqali saqlab qo'ying.</p>
+          <button type="button" class="btn btn-primary" data-nav="catalog" data-i18n="goToCatalog">Katalogga o'tish</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: ORDERS HISTORY -->
+    <section class="spa-view" id="view-orders">
+      <div class="container orders-page">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="ordersKicker">XARIDLAR ARXIVI</span>
+            <h1 class="section-title" data-i18n="ordersTitle">Buyurtmalar Tarixi</h1>
+          </div>
+        </div>
+        <div class="orders-list" id="ordersList"></div>
+        <div class="empty-state glass-panel" id="ordersEmptyState" hidden>
+          <div class="empty-icon">📦</div>
+          <h3 data-i18n="ordersEmptyTitle">Hali buyurtmalar mavjud emas</h3>
+          <p data-i18n="ordersEmptyDesc">Savatcha orqali birinchi buyurtmangizni rasmiylashtiring — barcha tarix shu yerda saqlanadi.</p>
+          <button type="button" class="btn btn-primary" data-nav="catalog" data-i18n="goToCatalog">Xaridni boshlash</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Luxury Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-logo"><span class="brand-mark">✦</span> AURA LUXE</div>
+        <p data-i18n="footerTagline">
+          Zamonaviy Quiet Luxury kiyim va poyabzal platformasi. Har bir detalda sifat, nafislik va qulaylik.
+        </p>
+      </div>
+      <div>
+        <h4 data-i18n="footerCatTitle">Kategoriyalar</h4>
+        <ul class="footer-links">
+          <li><button type="button" data-jump-category="outerwear" data-i18n="catOuterwear">Ustki kiyimlar</button></li>
+          <li><button type="button" data-jump-category="pants" data-i18n="catPants">Shimlar</button></li>
+          <li><button type="button" data-jump-category="footwear" data-i18n="catFootwear">Oyoq kiyimlar</button></li>
+          <li><button type="button" data-jump-category="accessories" data-i18n="catAccessories">Aksessuarlar</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footerServiceTitle">Platforma</h4>
+        <ul class="footer-links">
+          <li><button type="button" data-nav="outfit" data-i18n="navOutfit">Obraz yig'ish</button></li>
+          <li><button type="button" data-nav="wishlist" data-i18n="navWishlist">Sevimlilar</button></li>
+          <li><button type="button" data-nav="orders" data-i18n="navOrders">Buyurtmalar</button></li>
+          <li><button type="button" id="footerOpenAi" data-i18n="footerAiLink">AURA AI Stilist</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footerPromoTitle">Promo-kodlar</h4>
+        <p class="footer-promo-note"><code>AURA20</code> — 20% chegirma</p>
+        <p class="footer-promo-note"><code>WELCOME15</code> — 15% chegirma</p>
+        <p class="footer-promo-note"><code>LUXE10</code> — 10% chegirma</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 AURA LUXE. <span data-i18n="footerRights">Barcha huquqlar himoyalangan.</span></span>
+      <span data-i18n="footerNote">1050+ Premium Kolleksiya • Pure HTML5 / CSS3 / ES6+</span>
+    </div>
+  </footer>
+
+  <!-- CART SLIDE-OVER DRAWER -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h2 data-i18n="cartTitle">Savatcha</h2>
+        <span class="drawer-sub" id="cartItemsSummary">0 ta mahsulot</span>
+      </div>
+      <button type="button" class="icon-btn" id="closeCartBtn" aria-label="Yopish">✕</button>
+    </div>
+
+    <div class="cart-items-list" id="cartItemsList"></div>
+
+    <div class="cart-empty" id="cartEmptyState" hidden>
+      <div class="empty-icon">🛍️</div>
+      <h3 data-i18n="cartEmptyTitle">Savatchangiz bo'sh</h3>
+      <p data-i18n="cartEmptyDesc">Katalogdan yoki AURA AI tavsiyalaridan mahsulot qo'shing.</p>
+    </div>
+
+    <div class="cart-footer" id="cartFooter">
+      <div class="promo-input-row">
+        <input type="text" id="promoCodeInput" placeholder="Promo-kod (masalan: AURA20)" />
+        <button type="button" class="btn btn-outline btn-sm" id="applyPromoBtn" data-i18n="applyBtn">Qo'llash</button>
+      </div>
+      <div class="promo-status" id="promoStatusMsg"></div>
+
+      <div class="cart-totals">
+        <div class="total-line">
+          <span data-i18n="subtotal">Oraliq summa:</span>
+          <span id="cartSubtotal">0 so'm</span>
+        </div>
+        <div class="total-line discount" id="cartDiscountLine" hidden>
+          <span data-i18n="discount">Chegirma:</span>
+          <span id="cartDiscountVal">-0 so'm</span>
+        </div>
+        <div class="total-line grand">
+          <span data-i18n="grandTotal">Jami to'lov:</span>
+          <strong id="cartTotal">0 so'm</strong>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-full" id="openCheckoutBtn" data-i18n="checkoutBtn">
+        Buyurtmani rasmiylashtirish
+      </button>
+    </div>
+  </aside>
+
+  <!-- QUICK VIEW MODAL -->
+  <div class="modal-backdrop" id="quickViewModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg glass-panel">
+      <button type="button" class="modal-close" id="closeQuickViewBtn" aria-label="Yopish">✕</button>
+      <div class="qv-content" id="quickViewContent"></div>
+    </div>
+  </div>
+
+  <!-- OUTFIT SLOT PICKER MODAL -->
+  <div class="modal-backdrop" id="slotPickerModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg glass-panel">
+      <button type="button" class="modal-close" id="closeSlotPickerBtn" aria-label="Yopish">✕</button>
+      <div class="slot-picker-head">
+        <h2 id="slotPickerTitle">Mahsulot tanlash</h2>
+        <input type="text" id="slotPickerSearch" class="search-input" placeholder="Nomi yoki brend bo'yicha qidiring..." />
+      </div>
+      <div class="slot-picker-grid" id="slotPickerGrid"></div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal-backdrop" id="checkoutModal" aria-hidden="true">
+    <div class="modal-dialog modal-md glass-panel">
+      <button type="button" class="modal-close" id="closeCheckoutBtn" aria-label="Yopish">✕</button>
+      <div id="checkoutFormContainer">
+        <span class="section-kicker" data-i18n="checkoutKicker">RASMIYLASHTIRISH</span>
+        <h2 class="modal-title" data-i18n="checkoutTitle">Buyurtma ma'lumotlari</h2>
+        <form id="checkoutForm" class="checkout-form">
+          <div class="form-row">
+            <label for="coName" data-i18n="coName">Ism va familiya</label>
+            <input type="text" id="coName" required placeholder="Alisher Karimov" />
+          </div>
+          <div class="form-row">
+            <label for="coPhone" data-i18n="coPhone">Telefon raqami</label>
+            <input type="tel" id="coPhone" required placeholder="+998 90 123 45 67" />
+          </div>
+          <div class="form-row">
+            <label for="coCity" data-i18n="coCity">Shahar va manzil</label>
+            <input type="text" id="coCity" required placeholder="Toshkent, Amir Temur shoh ko'chasi, 15" />
+          </div>
+          <div class="form-row-2">
+            <div class="form-row">
+              <label for="coDelivery" data-i18n="coDelivery">Yetkazib berish</label>
+              <select id="coDelivery">
+                <option value="express">Ekspress kuryer (24 soat)</option>
+                <option value="standard">Standart yetkazib berish (2-3 kun)</option>
+                <option value="boutique">Butikdan olib ketish</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="coPayment" data-i18n="coPayment">To'lov turi</label>
+              <select id="coPayment">
+                <option value="Uzcard / Humo">Uzcard / Humo</option>
+                <option value="Payme / Click">Payme / Click</option>
+                <option value="Visa / Mastercard">Visa / Mastercard</option>
+                <option value="Naqd / Kuryerga">Yetkazilganda to'lash</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="checkout-summary-box">
+            <div class="total-line">
+              <span data-i18n="coSummaryItems">Mahsulotlar soni:</span>
+              <strong id="coItemsCount">0</strong>
+            </div>
+            <div class="total-line grand">
+              <span data-i18n="coSummaryPayable">To'lanadigan summa:</span>
+              <strong id="coTotalAmount">0 so'm</strong>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" data-i18n="confirmOrderBtn">
+            Buyurtmani tasdiqlash
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- AURA AI FLOATING BUTTON & CHAT WIDGET -->
+  <button type="button" class="ai-fab" id="aiFabBtn" aria-label="AURA AI Stilist">
+    <span class="ai-fab-ring"></span>
+    <span class="ai-fab-icon">✦</span>
+    <span class="ai-fab-label">AURA AI</span>
+  </button>
+
+  <section class="ai-widget glass-panel" id="aiWidget" aria-hidden="true">
+    <header class="ai-header">
+      <div class="ai-identity">
+        <div class="ai-avatar">✦</div>
+        <div>
+          <h3>AURA AI <span class="ai-badge-pro">STYLIST</span></h3>
+          <span class="ai-status" id="aiStatusText">
+            <span class="online-dot"></span>
+            <span data-i18n="aiOnline">Ovozli va matnli aqlli stilist</span>
+          </span>
+        </div>
+      </div>
+      <div class="ai-head-controls">
+        <button type="button" class="icon-btn ai-voice-toggle active" id="aiTtsToggle" title="Ovozli javobni yoqish/o'chirish" aria-label="Ovozli javob">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="aiClearBtn" title="Suhbatni tozalash" aria-label="Tozalash">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+            <path d="M10 11v6"></path><path d="M14 11v6"></path>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="aiCloseBtn" aria-label="Yopish">✕</button>
+      </div>
+    </header>
+
+    <!-- User Context Memory Bar -->
+    <div class="ai-memory-bar" id="aiMemoryBar"></div>
+
+    <!-- Conversation Messages -->
+    <div class="ai-messages" id="aiMessages"></div>
+
+    <!-- Quick Prompt Chips -->
+    <div class="ai-quick-chips" id="aiQuickChips">
+      <button type="button" class="ai-chip" data-prompt="To'yga borish uchun 1 million so'mgacha klassik kiyim va tufli tavsiya qil">To'yga 1M gacha klassik look</button>
+      <button type="button" class="ai-chip" data-prompt="Yomg'irli kunga krossovka va kurtka topib ber">Yomg'irli kunga kurtka va krossovka</button>
+      <button type="button" class="ai-chip" data-prompt="Mening o'lchamim L, oyoq razmerim 42. Ofis uchun obraz yig'ib ber">Ofis uchun obraz (L / 42)</button>
+      <button type="button" class="ai-chip" data-prompt="Sovuq ob-havo uchun issiq palto va botinka ko'rsat">Sovuq kunga palto va botinka</button>
+    </div>
+
+    <!-- Voice & Text Composer -->
+    <form class="ai-composer" id="aiComposer">
+      <button type="button" class="ai-mic-btn" id="aiMicBtn" title="Ovoz bilan savol berish" aria-label="Mikrofon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          <line x1="12" y1="19" x2="12" y2="23"></line>
+          <line x1="8" y1="23" x2="16" y2="23"></line>
+        </svg>
+      </button>
+      <input type="text" id="aiTextInput" class="ai-input" placeholder="Savolingizni yozing yoki mikrofonga gapiring..." autocomplete="off" />
+      <button type="submit" class="ai-send-btn" id="aiSendBtn" aria-label="Yuborish">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </form>
+  </section>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
